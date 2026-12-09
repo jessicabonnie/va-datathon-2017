@@ -9,7 +9,7 @@ A six-person team led by Jessica Bonnie developed a prototype for exploring geog
 ## Technical approach
 
 - Harmonized locality-level data from the American Community Survey, Virginia opioid mortality and overdose records, and Virginia Department of Corrections records using FIPS codes.
-- Built an interactive strategy map using Python, scikit-learn, Flask, R Shiny and Leaflet. The backend standardizes selected features and applies Ward-linkage agglomerative clustering; users could explore two to five clusters.
+- Built an interactive strategy map using Python, scikit-learn, Flask, R Shiny and Leaflet. The backend standardizes selected features and applies Ward-linkage agglomerative clustering; the original interface allowed 1–12 clusters; the publication discusses a five-cluster configuration.
 - Built complementary Elasticsearch/Kibana dashboards for examining geographic and temporal patterns in overdose and criminal justice data.
 
 See the [clustering backend](shiny/python/cluster.py), [strategy map](shiny/R/strategy_map.R), and [original clustering notebook](data/clustering/Clustering.ipynb).
@@ -20,23 +20,25 @@ The 2018 conference abstract reports greater socioeconomic heterogeneity among e
 
 The [published abstract](https://pmc.ncbi.nlm.nih.gov/articles/PMC6088084/) contains two original dashboard illustrations and references two demonstrations: [video 1](https://vimeo.com/236131006) and [video 2](https://vimeo.com/236131182). Playback has not been verified.
 
-### Retrospective demonstration (2026)
+### Retrospective demonstration (2026; exploratory)
 
-[Interactive browser-based strategy map (website)](https://jessicabonnie.github.io/projects/opioid-strategy-map/) · [Standalone HTML source](portfolio/strategy-map.html)
+An AI coding agent generated the browser reimplementation, analysis, visualization, and initial portfolio text under Jessica Bonnie's direction in December 2026. These are not original team deliverables or the published results. Personal review and full browser validation remain outstanding.
 
-The browser demonstration recalculates Ward clustering across five selectable socioeconomic indicators and two to six clusters. It uses the historical dataset and 2017 Census cartographic boundaries via U.S. Atlas 3.0.1. The boundary file loads from a pinned CDN URL; if unavailable, the cluster profiles and locality selector remain usable. The clustering implementation passed partition checks for all 155 supported configurations. Geographic rendering with the external boundary data has not yet been end-to-end verified.
+[Interactive demonstration (website; deployment may lag)](https://jessicabonnie.github.io/projects/opioid-strategy-map/) · [Canonical HTML source](portfolio/strategy-map.html) · [Data and methods audit](portfolio/AUDIT.md)
 
-![Five socioeconomic clusters of Virginia localities](portfolio/socioeconomic-clusters.svg)
+![Illustrative socioeconomic profiles of five groups of Virginia localities](portfolio/socioeconomic-clusters.svg)
 
-This newly generated example illustrates the original clustering approach using three selected socioeconomic indicators in the archived `data/clustering/mergedforCluster.csv` dataset. The 133 localities are clustered into five groups using standardized poverty, household disability, and household SNAP participation values. All four displayed fields have complete values. The emergency department opioid overdose measure is excluded from clustering and summarized afterward in the original source units; averages are unweighted across localities. The group labels are arbitrary and ordered by average poverty. This example is not a reproduction of the exact published cluster configuration, a causal analysis, or a contemporary surveillance assessment. The overdose measure's denominator has not been independently verified.
+The demo uses an explicit set of socioeconomic fields from the archived 2015-era dataset. It groups 133 localities using Ward linkage on standardized values. Five groups and the default three variables are illustrative, not statistically selected; group labels and colors change meaning between configurations. Locality averages are unweighted. The historical overdose outcome has been removed from the public demonstration while its exact export definitions are investigated. The original data are unchanged.
 
-Regenerate the illustration from the repository root using Python 3 (standard library only):
+The algorithm passed 155 partition checks (not clinical or statistical validation). A separately implemented Ward distance-update calculation matched the default sizes and means. The historical 2017 Census boundary file loads from a pinned CDN URL; the locality list and summaries remain available if the map cannot load.
+
+To regenerate the figure with Python 3 (standard library only):
 
 ```bash
 python3 portfolio/reproduce_clusters.py
 ```
 
-The script implements Ward's minimum-variance merge criterion directly, rather than depending on historical scikit-learn versions. The 2026 analysis and documentation were prepared with AI assistance; the original team developed the 2017 prototype.
+The demo and SVG in the website are published snapshots of this fork, not independent sources. See the audit for data provenance, limitations and publication instructions.
 
 ## Jessica Bonnie's role
 
