@@ -22,7 +22,7 @@ The [published abstract](https://pmc.ncbi.nlm.nih.gov/articles/PMC6088084/) cont
 
 ### Retrospective demonstration (2026)
 
-[Interactive browser-based strategy map (website; available after deployment)](https://jessicabonnie.github.io/files/opioid-strategy-map/) · [Standalone HTML source](portfolio/strategy-map.html)
+[Interactive browser-based strategy map (website)](https://jessicabonnie.github.io/projects/opioid-strategy-map/) · [Standalone HTML source](portfolio/strategy-map.html)
 
 The browser demonstration recalculates Ward clustering across five selectable socioeconomic indicators and two to six clusters. It uses the historical dataset and 2017 Census cartographic boundaries via U.S. Atlas 3.0.1. The boundary file loads from a pinned CDN URL; if unavailable, the cluster profiles and locality selector remain usable. The clustering implementation passed partition checks for all 155 supported configurations. Geographic rendering with the external boundary data has not yet been end-to-end verified.
 
