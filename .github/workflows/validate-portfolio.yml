@@ -34,7 +34,9 @@ jobs:
       - name: Test controls and map fallback
         run: python portfolio/test_browser.py
       - name: Fetch and verify historical boundaries
-        run: node portfolio/vendor-boundaries.cjs
+        run: |
+          node portfolio/vendor-boundaries.cjs
+          git diff --exit-code -- portfolio/virginia-2017-albers.json
       - name: Save verified Virginia boundary file
         uses: actions/upload-artifact@v4
         with:
