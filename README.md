@@ -22,6 +22,10 @@ The [published abstract](https://pmc.ncbi.nlm.nih.gov/articles/PMC6088084/) cont
 
 ### Retrospective demonstration (2026)
 
+[Interactive browser-based strategy map (website; available after deployment)](https://jessicabonnie.github.io/files/opioid-strategy-map/) · [Standalone HTML source](portfolio/strategy-map.html)
+
+The browser demonstration recalculates Ward clustering across five selectable socioeconomic indicators and two to six clusters. It uses the historical dataset and 2017 Census cartographic boundaries via U.S. Atlas 3.0.1. The boundary file loads from a pinned CDN URL; if unavailable, the cluster profiles and locality selector remain usable. The clustering implementation passed partition checks for all 155 supported configurations. Geographic rendering with the external boundary data has not yet been end-to-end verified.
+
 ![Five socioeconomic clusters of Virginia localities](portfolio/socioeconomic-clusters.svg)
 
 This newly generated example illustrates the original clustering approach using three selected socioeconomic indicators in the archived `data/clustering/mergedforCluster.csv` dataset. The 133 localities are clustered into five groups using standardized poverty, household disability, and household SNAP participation values. All four displayed fields have complete values. The emergency department opioid overdose measure is excluded from clustering and summarized afterward in the original source units; averages are unweighted across localities. The group labels are arbitrary and ordered by average poverty. This example is not a reproduction of the exact published cluster configuration, a causal analysis, or a contemporary surveillance assessment. The overdose measure's denominator has not been independently verified.
