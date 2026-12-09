@@ -42,7 +42,7 @@ Default three-feature Pearson correlations: poverty–SNAP 0.774; poverty–disa
 | Four groups | 0.789 |
 | Six groups | 0.942 |
 
-Sensitivity is not a stability estimate under resampling, and does not establish that clusters are natural or scientifically useful. The 155 previously executed partition checks verify nonempty groups and one assignment per locality, not scientific validity. No causal inference, prediction validation, or policy-effectiveness evaluation has been performed.
+Sensitivity is not a stability estimate under resampling, and does not establish that clusters are natural or scientifically useful. On December 9, 2026, the actual JavaScript function extracted from the revised canonical HTML agreed with the independent Lance–Williams implementation on exact cluster membership (ignoring labels) in all 155 supported configurations. Partition checks also confirmed nonempty groups and one assignment per locality. These are computational checks, not scientific validation. The equivalent regression test is committed as `portfolio/test-strategy-map.cjs` (run `node portfolio/test-strategy-map.cjs`); the committed Node harness itself has not been executed in a local checkout. No causal inference, prediction validation, or policy-effectiveness evaluation has been performed.
 
 ## Responsible interpretation
 
@@ -53,4 +53,4 @@ Locality aggregates cannot establish individual behavior. Differences in healthc
 - Original publication: [Ordun et al. 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC6088084/), with original dashboard screenshots. Link to publication rather than copying its noncommercially licensed images without checking reuse rights.
 - Canonical retrospective sources are in this fork's portfolio/ directory. Website assets should be copied verbatim from the same verified fork commit, not edited separately. The site case-study text is a separate presentation. Compare the two HTML/SVG blobs after copying.
 - The 2017 geographic boundaries are from pinned [U.S. Atlas 3.0.1](https://github.com/topojson/us-atlas); CDN availability and actual browser rendering remain unverified. Locality list and summary table provide a fallback. Geographic coverage must be checked before claiming a successful map deployment.
-- Remaining: execute Python regeneration and reference-library tests; persist all-configuration regression tests; verify browser controls, geographic coverage, mobile and accessibility; obtain exact historical data dictionary and original image reuse rights; confirm personal contributions and approve application samples.
+- Remaining: execute the committed Node test and Python regeneration in a local checkout; compare against a maintained reference library; verify browser controls, geographic coverage, mobile and accessibility; obtain exact historical data dictionary and original image reuse rights; confirm personal contributions and approve application samples.
