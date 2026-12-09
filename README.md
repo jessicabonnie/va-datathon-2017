@@ -22,7 +22,7 @@ The [published abstract](https://pmc.ncbi.nlm.nih.gov/articles/PMC6088084/) cont
 
 ### Retrospective demonstration (2026; exploratory)
 
-An AI coding agent generated the browser reimplementation, analysis, visualization, and initial portfolio text under Jessica Bonnie's direction in December 2026. These are not original team deliverables or the published results. Personal review and full browser validation remain outstanding.
+An AI coding agent generated the browser reimplementation, analysis, visualization, and initial portfolio text under Jessica Bonnie's direction in December 2026. These are not original team deliverables or the published results. Jessica Bonnie's independent review and a comprehensive accessibility audit remain outstanding.
 
 [Interactive demonstration (website; deployment may lag)](https://jessicabonnie.github.io/projects/opioid-strategy-map/) · [Canonical HTML source](portfolio/strategy-map.html) · [Data and methods audit](portfolio/AUDIT.md)
 
@@ -30,7 +30,7 @@ An AI coding agent generated the browser reimplementation, analysis, visualizati
 
 The demo uses an explicit set of socioeconomic fields from the archived 2015-era dataset. It groups 133 localities using Ward linkage on standardized values. Five groups and the default three variables are illustrative, not statistically selected; group labels and colors change meaning between configurations. Locality averages are unweighted. The historical overdose outcome has been removed from the public demonstration while its exact export definitions are investigated. The original data are unchanged.
 
-The actual browser clustering function agreed with an independent Ward distance-update implementation on exact partition membership in all 155 supported configurations. Re-run the regression test with `node portfolio/test-strategy-map.cjs`. This verifies computation, not clinical or statistical validity. The historical 2017 Census boundary file loads from a pinned CDN URL; the locality list and summaries remain available if the map cannot load.
+The actual browser clustering function agreed with an independent Ward distance-update implementation on exact partition membership in all 155 supported configurations. Re-run the regression test with `node portfolio/test-strategy-map.cjs`. This verifies computation, not clinical or statistical validity. The default also agrees with scikit-learn 1.8.0; 150 of 155 configurations agree exactly, with differences in the tie-sensitive SNAP-only cases. See the audit for details. The [2017 Virginia Census boundaries](portfolio/virginia-2017-albers.json) are bundled in the standalone HTML, with all 133 locality IDs verified and desktop/mobile Chromium tests passing offline. The locality list and summaries remain available if geometry cannot render.
 
 To regenerate the figure with Python 3 (standard library only):
 
