@@ -30,7 +30,7 @@ An AI coding agent generated the browser reimplementation, analysis, visualizati
 
 The demo uses an explicit set of socioeconomic fields from the archived 2015-era dataset. It groups 133 localities using Ward linkage on standardized values. Five groups and the default three variables are illustrative, not statistically selected; group labels and colors change meaning between configurations. Locality averages are unweighted. The historical overdose outcome has been removed from the public demonstration while its exact export definitions are investigated. The original data are unchanged.
 
-The algorithm passed 155 partition checks (not clinical or statistical validation). A separately implemented Ward distance-update calculation matched the default sizes and means. The historical 2017 Census boundary file loads from a pinned CDN URL; the locality list and summaries remain available if the map cannot load.
+The actual browser clustering function agreed with an independent Ward distance-update implementation on exact partition membership in all 155 supported configurations. Re-run the regression test with `node portfolio/test-strategy-map.cjs`. This verifies computation, not clinical or statistical validity. The historical 2017 Census boundary file loads from a pinned CDN URL; the locality list and summaries remain available if the map cannot load.
 
 To regenerate the figure with Python 3 (standard library only):
 
