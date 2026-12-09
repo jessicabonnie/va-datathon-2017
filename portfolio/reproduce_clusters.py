@@ -13,7 +13,6 @@ FIELDS = (
     'Percent Below Poverty Level Estimate Population For Whom Poverty Status Is Determined',
     'Disability (Percent Household)',
     'Food Stamps(Percent Household)',
-    'ED Opioid Overdose',
 )
 
 
@@ -37,14 +36,14 @@ def cluster(values, k=5):
         groups[i] = (a+b, [(m*p+n*q)/(m+n) for p,q in zip(x,y)])
         groups.pop(j)
     groups.sort(key=lambda g:g[1][0])
-    return [(len(ids), [mean(values[i][j] for i in ids) for j in range(4)], center) for ids,center in groups]
+    return [(len(ids), [mean(values[i][j] for i in ids) for j in range(3)], center) for ids,center in groups]
 
 
 def render(stats):
     n=sum(s[0] for s in stats)
-    parts=['<svg xmlns="http://www.w3.org/2000/svg" width="980" height="465" viewBox="0 0 980 465" role="img" aria-labelledby="title desc">',
+    parts=['<svg xmlns="http://www.w3.org/2000/svg" width="690" height="465" viewBox="0 0 690 465" role="img" aria-labelledby="title desc">',
            '<title id="title">Five socioeconomic clusters of Virginia localities</title>',
-           '<desc id="desc">Historical data, retrospective cluster means and a held-out emergency department opioid overdose measure.</desc>',
+           '<desc id="desc">Historical data, retrospective socioeconomic cluster means.</desc>',
            '<rect width="100%" height="100%" fill="white"/><g font-family="Arial, Helvetica, sans-serif" fill="#172b42">']
     def text(x,y,s,style=''):
         parts.append(f'<text x="{x}" y="{y}" {style}>{escape(str(s))}</text>')
@@ -56,11 +55,9 @@ def render(stats):
     text(48,103,'Group',hdr); text(140,103,'Localities',hdr)
     for j,s in enumerate(['Poverty (%)','Disability (%)','SNAP (%)']):
         text(280+150*j,103,s,hdr+' text-anchor="middle"')
-    text(805,91,'ED opioid overdose',hdr+' text-anchor="middle"')
-    text(805,108,'Mean, source units','font-size="12" fill="#536477" text-anchor="middle"')
     for i,(count,means,z) in enumerate(stats):
         y=120+49*i
-        rect(30,y,920,43,'#f4f7fa' if i%2 else '#fafbfd')
+        rect(30,y,630,43,'#f4f7fa' if i%2 else '#fafbfd')
         text(48,y+27,f'Group {i+1}','font-size="15" font-weight="bold"')
         text(168,y+27,count,'font-size="15" text-anchor="middle"')
         for j,v in enumerate(z):
@@ -69,13 +66,10 @@ def render(stats):
             rect(218+j*150,y+3,124,37,f'rgb({rgb})')
             color='white' if t>.62 else '#172b42'
             text(280+j*150,y+27,f'{means[j]:.1f}',f'font-size="15" font-weight="bold" text-anchor="middle" fill="{color}"')
-        mx=max(g[1][3] for g in stats) or 1
-        rect(720,y+17,max(1,125*means[3]/mx),9,'#657e95',4)
-        text(925,y+27,f'{means[3]:.1f}','font-size="15" text-anchor="end"')
     note='font-size="13" fill="#536477"'
-    text(30,385,'Cell colors indicate cluster means relative to the full dataset: blue = lower, orange = higher.',note)
-    text(30,407,'Overdose was not used in clustering; the source measure is descriptive, not a validated risk estimate.',note)
-    text(30,429,'Groups are ordered by mean poverty. This is not a reproduction of the exact published cluster configuration.',note)
+    text(30,385,'Blue = lower and orange = higher than the full-dataset mean.',note)
+    text(30,407,'Illustrative feature choice and cluster count; not a model of overdose risk.',note)
+    text(30,429,'Groups ordered by poverty; not the original published configuration.',note)
     parts.append('</g></svg>')
     return '\n'.join(parts)+'\n'
 
